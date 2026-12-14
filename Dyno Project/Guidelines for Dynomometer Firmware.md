@@ -2,7 +2,9 @@
 *A comprehensive outline of all factors needed to be accounted for in the design of the dynomometer firmware.*
 
 ## Goals For Firmware
-- **Display Graph** 
+- **Count Pulses To Calculate RPM**
+- **Read Torque Values From Load Cell**
+- **Calculate Horsepower Using Both RPM and Torque**
 
 ## Relevant Formulas 
 *Formulas That Use Measured Values To Display A Graph With Each Calculated Value Plotted Against Time*
@@ -30,4 +32,9 @@
 ## !! Must Be Addressed
 - **How Will Time Be Tracked**
 
-
+## Architecture Overview
+- **Microcontroller Counts Pulses From Hall Effect Sensor And Calculates RPM**
+- **Microcontroller Receives Torque Value From Load Cell**
+- **Microcontroller Calculates Horsepower**
+- **Microcontroller Sends These Values Over USB Serial To A Connected Laptop**
+- **Python Program Constructs A Live Graph Using Matplotlib That Plots Torque and Horsepower against RPM**
