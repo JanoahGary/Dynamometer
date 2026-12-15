@@ -9,3 +9,4 @@ Electrical wiring connects to sensors, magnets and power supplies and micro cont
 		-pi/6 radians apart 
 
 
+
