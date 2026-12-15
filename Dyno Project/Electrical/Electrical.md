@@ -1,4 +1,4 @@
-[[DYNO]]
+[[Dyno Overview]]
 
 Electrical wiring connects to sensors, magnets and power supplies and micro controllerless.
 
