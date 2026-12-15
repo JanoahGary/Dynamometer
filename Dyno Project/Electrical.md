@@ -1,4 +1,4 @@
-[[Guidelines for Dynomometer Firmware]]
+[[DYNO]]
 
 Electrical wiring connects to sensors, magnets and power supplies and micro controllerless.
 

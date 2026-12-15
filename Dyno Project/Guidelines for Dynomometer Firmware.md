@@ -1,6 +1,6 @@
 # Rules And Design Goals For Dynomometer Firmware
 *A comprehensive outline of all factors needed to be accounted for in the design of the dynomometer firmware.*
-
+[[DYNO]]
 ## Goals For Firmware
 - **Count Pulses To Calculate RPM**
 - **Read Torque Values From Load Cell**
