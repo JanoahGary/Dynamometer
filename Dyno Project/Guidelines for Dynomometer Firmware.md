@@ -23,18 +23,20 @@
 
 ## Microcontroller
 *Microcontroller Used To Receive Data From Sensors, Run Calculations, And Send Data*
-- **Arduino Uno Q:** 
-- **Arduino Nano:** 
+- **Arduino Uno Q:** *Main Microcontroller To Be Used For Finished Dynomometer*
+- **Arduino Nano:** *Prototype/Experimental Microcontroller*
 
 
 ## Relevant Coding Libraries
-
+- **Matplotlib:** *Used For Creating Graphs*
+- **Pyserial:** *Used For Receiving Data Over Serial Buses*
+- **NumPy:** *Used For Creating Arrays Needed For Graphs*
 ## !! Must Be Addressed
-- **How Will Time Be Tracked**
+- **How Will Time Be Tracked** <- *Use A Sleep Function To Calculate RPM Over Fixed Intervals*
 
 ## Architecture Overview
-- **Microcontroller Counts Pulses From Hall Effect Sensor And Calculates RPM**
+- **Microcontroller Counts Pulses From Sensor And Calculates RPM**
 - **Microcontroller Receives Torque Value From Load Cell**
-- **Microcontroller Calculates Horsepower**
+- **Microcontroller Firmware Calculates Horsepower**
 - **Microcontroller Sends These Values Over USB Serial To A Connected Laptop**
 - **Python Program Constructs A Live Graph Using Matplotlib That Plots Torque and Horsepower against RPM**
