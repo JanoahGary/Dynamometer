@@ -9,3 +9,6 @@
 		- **Coils:**
 		- 
 	- **Rotors:** 
+
+
+![[Pasted image 20261215195420.png]]
