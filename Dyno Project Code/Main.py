@@ -83,12 +83,12 @@ class MainWindow(QMainWindow):
 
         measurements = [
         ("Status", "#9333EA"),
-        ("Peak HP", "#15803D"),
+        ("Peak HP", "#22C55E"),
         ("Peak Torque", "#EA580C"),
         ("Peak RPM", "#DB2777"),
         ("Elapsed Time", "#0891B2"),
         ("Current HP", "#CA8A04"),
-        ("Current Torque", "#171717"),
+        ("Current Torque", "#E5E7EB"),
         ("Current RPM", "#DC2626")
         ]
 
