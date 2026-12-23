@@ -26,3 +26,5 @@ Electrical wiring connects to sensors, magnets and power supplies and micro cont
 
 2. Shoes for Magnets![[Pasted image 20261222230427.png]]after coducting research there turns out to be a purpose behind the elavated recangular plains on the show its to allow a
 3. ![[Pasted image 20261222231606.png]]![[Pasted image 20261222233334.png]]
+4. the ring that holds the shoe is aluminum(non maganetic material) while the actual elavated shoe is steel
+5. put a drill hole small that attaches the coil to 
