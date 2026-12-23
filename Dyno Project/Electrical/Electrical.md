@@ -23,3 +23,6 @@ Electrical wiring connects to sensors, magnets and power supplies and micro cont
 - Current sensor
 - Temperature sensors
 - Fuse and independent overcurrent protection
+
+2. Shoes for Magnets![[Pasted image 20261222230427.png]]after coducting research there turns out to be a purpose behind the elavated recangular plains on the show its to allow a
+3. ![[Pasted image 20261222231606.png]]![[Pasted image 20261222233334.png]]
