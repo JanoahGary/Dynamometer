@@ -29,3 +29,7 @@ Electrical wiring connects to sensors, magnets and power supplies and micro cont
 4. the ring that holds the shoe is aluminum(non maganetic material) while the actual elavated shoe is steel
 5. put a drill hole small that attaches the coil to 
 	6. Hot rolled 1010 steel is the choice for the core
+	
+	
+	for the theading take a look at this
+	![[Pasted image 20261226182757.png]]![[Pasted image 20261226182844.png]]
