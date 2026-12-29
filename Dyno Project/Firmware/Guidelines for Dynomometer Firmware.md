@@ -18,8 +18,8 @@
 - *Videos For Load Cell:* https://www.youtube.com/watch?v=kRDQ4oYWUjM
 - **Temperature Sensor:** Measures Temperature (Ensures Safe Operating Conditions)
 - *Videos For Temperature Sensor:*
-- **Optical Rotary Encoder:** Measures Revolutions
-- *Videos For Optical Rotary Encoder:*
+- **Hall Effect Sensor:** Measures Revolutions
+- *Videos For Hall Effect Sensor:*
 
 ## Microcontroller
 *Microcontroller Used To Receive Data From Sensors, Run Calculations, And Send Data*
