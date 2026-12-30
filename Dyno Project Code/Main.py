@@ -1,4 +1,5 @@
 import sys
+from DynoSession import DynoSession, Measurement
 
 from PySide6.QtWidgets import (
     QApplication,
