@@ -1,5 +1,7 @@
 import sys
-from DynoSession import DynoSession, Measurement
+from DynoSessions import DynoSession, Measurement, Direction
+import serial
+from DynoGraph import DynoGraph
 
 from PySide6.QtWidgets import (
     QApplication,
@@ -17,6 +19,7 @@ class MetricCard(QWidget):
 
     def __init__(self, title, color):
         super().__init__()
+        self.session = DynoSession(historyLimit=6000)
 
         self.titleLabel = QLabel(title)
         self.valueLabel = QLabel("—")
@@ -65,6 +68,10 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.setStyleSheet("QMainWindow { background-color: #000000; }")
+
+        self.session = DynoSession(historyLimit=6000)
+
         self.setWindowTitle('Dyno Application')
 
         self.resize(1000, 700)
@@ -74,8 +81,7 @@ class MainWindow(QMainWindow):
 
         mainLayout = QVBoxLayout(centralWidget)
 
-        graphLabel = QLabel("Live Graph")
-        graphLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.graph = DynoGraph()
 
         measurementGrid = QGridLayout()
         measurementGrid.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -111,18 +117,64 @@ class MainWindow(QMainWindow):
         for column in range(numberOfColumns):
             measurementGrid.setColumnStretch(column, 1)
 
-        mainLayout.addWidget(graphLabel, 3)
+        mainLayout.addWidget(self.graph, 3)
         mainLayout.addLayout(measurementGrid, 1)       
 
-        self.cards["Status"].updateValue("Connected")
-        self.cards["Peak HP"].updateValue(320, rpm=5800)
-        self.cards["Peak Torque"].updateValue(365, rpm=4200)
-        self.cards["Peak RPM"].updateValue(6500)
+        testMeasurement = Measurement(
+            time=0.0,
+            rpm=4500,
+            torque=327,
+            horsepower=280.2,
+            direction=Direction.UNKNOWN
+        )
 
-        self.cards["Elapsed Time"].updateValue("00:24")
-        self.cards["Current HP"].updateValue(280)
-        self.cards["Current Torque"].updateValue(327)
-        self.cards["Current RPM"].updateValue(4500)         
+        self.handleMeasurement(testMeasurement)
+
+        rpm = [measurement.rpm for measurement in self.session.history]
+
+        torque = [measurement.torque for measurement in self.session.history]
+
+        horsepower = [measurement.horsepower for measurement in self.session.history]
+
+        self.graph.updateGraph(rpm, torque, horsepower)
+
+    def refreshDashboard(self):
+
+        current = self.session.current
+        peakRPM = self.session.peakRPM
+        peakTorque = self.session.peakTorque
+        peakHP = self.session.peakHP
+
+
+        if current is None:
+            return
+        
+        self.cards["Current RPM"].updateValue(current.rpm)
+
+        self.cards["Current HP"].updateValue(
+        current.horsepower
+        )
+
+        self.cards["Current Torque"].updateValue(
+        current.torque
+        )
+
+        if peakHP is not None:
+            self.cards["Peak HP"].updateValue(peakHP.horsepower, rpm=peakHP.rpm)
+
+        if peakRPM is not None:
+            self.cards["Peak RPM"].updateValue(peakRPM.rpm)
+
+        if peakTorque is not None:
+            self.cards["Peak Torque"].updateValue(peakTorque.torque, rpm=peakTorque.rpm)
+
+        
+
+    def handleMeasurement(self, measurement: Measurement):
+
+        self.session.addMeasurement(measurement)
+
+        self.refreshDashboard()     
 
 app = QApplication()
 
